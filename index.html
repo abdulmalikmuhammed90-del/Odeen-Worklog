@@ -52,6 +52,20 @@
         <div class="date-stamp"><span>YOUR WORKSPACE</span><strong id="today-display">—</strong></div>
       </section>
 
+      <section id="manager-dashboard" class="manager-dashboard hidden" aria-labelledby="manager-dashboard-title">
+        <div class="manager-dashboard-heading"><div><div class="eyebrow">TEAM OVERVIEW</div><h2 id="manager-dashboard-title">Staff activity</h2><p>Work logged across your team</p></div><span class="manager-dashboard-date" id="manager-dashboard-date"></span></div>
+        <div class="manager-stats" aria-label="Team work summary">
+          <article class="manager-stat-card"><span class="manager-stat-icon">♙</span><div><small>STAFF WITH LOGS</small><strong id="manager-staff-count">0</strong></div></article>
+          <article class="manager-stat-card"><span class="manager-stat-icon">▤</span><div><small>COMPLETED LOGS</small><strong id="manager-completed-total">0</strong></div></article>
+          <article class="manager-stat-card"><span class="manager-stat-icon">◷</span><div><small>IN PROGRESS</small><strong id="manager-progress-total">0</strong></div></article>
+          <article class="manager-stat-card"><span class="manager-stat-icon">✳</span><div><small>UNITS RECORDED</small><strong id="manager-units-total">0</strong></div></article>
+        </div>
+        <div class="manager-dashboard-grid">
+          <section class="manager-dashboard-panel" aria-labelledby="manager-team-title"><div class="manager-panel-heading"><div><h3 id="manager-team-title">Team members</h3><p>Summary from their submitted work logs</p></div><span id="manager-team-count" class="manager-count-pill">0</span></div><div id="manager-team-list" class="manager-team-list"></div><div id="manager-team-empty" class="manager-dashboard-empty hidden">Staff work records will appear here.</div></section>
+          <section class="manager-dashboard-panel" aria-labelledby="manager-activity-title"><div class="manager-panel-heading"><div><h3 id="manager-activity-title">Recent work</h3><p>Latest updates from the team</p></div><span class="manager-activity-mark" aria-hidden="true">···</span></div><div id="manager-activity-list" class="manager-activity-list"></div><div id="manager-activity-empty" class="manager-dashboard-empty hidden">No work has been logged yet.</div></section>
+        </div>
+      </section>
+
       <section id="staff-metrics" class="metrics" aria-label="Work log totals">
         <article class="metric-card"><div class="metric-top"><span>ENTRIES LOGGED</span><span class="metric-icon">▤</span></div><strong id="total-count">0</strong><small>Shared work records</small></article>
         <article class="metric-card"><div class="metric-top"><span>COMPLETED</span><span class="metric-icon completed-icon">✓</span></div><strong id="completed-count">0</strong><small>Tasks marked complete</small></article>

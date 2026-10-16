@@ -137,6 +137,7 @@ async function loadRecords() {
   if (error) throw error;
   records = data.map(record => ({
     id: record.id,
+    staffId: record.staff_id,
     staff: record.staff_name,
     date: record.work_date,
     department: record.department,
@@ -193,6 +194,104 @@ function renderWorkRecordTotals(visibleRecords) {
   totalsPanel.classList.toggle('hidden', totalsByStaff.size === 0);
 }
 
+function renderManagerDashboard() {
+  if (profile?.role?.toLowerCase() !== 'manager') return;
+
+  const team = new Map();
+  records.forEach(record => {
+    const key = record.staffId || record.staff;
+    if (!team.has(key)) {
+      team.set(key, {
+        name: record.staff,
+        department: record.department || 'Department not specified',
+        total: 0,
+        completed: 0,
+        inProgress: 0,
+        units: 0
+      });
+    }
+    const member = team.get(key);
+    member.total += 1;
+    if (record.status === 'Completed') member.completed += 1;
+    else member.inProgress += 1;
+    member.units += Number(record.quantity || 0);
+  });
+
+  const members = [...team.values()].sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+  const completedTotal = records.filter(record => record.status === 'Completed').length;
+  const progressTotal = records.filter(record => record.status === 'In Progress').length;
+  const unitsTotal = records.reduce((sum, record) => sum + Number(record.quantity || 0), 0);
+
+  document.querySelector('#manager-staff-count').textContent = members.length.toLocaleString();
+  document.querySelector('#manager-completed-total').textContent = completedTotal.toLocaleString();
+  document.querySelector('#manager-progress-total').textContent = progressTotal.toLocaleString();
+  document.querySelector('#manager-units-total').textContent = unitsTotal.toLocaleString();
+  document.querySelector('#manager-team-count').textContent = members.length.toLocaleString();
+  document.querySelector('#manager-dashboard-date').textContent = new Intl.DateTimeFormat('en-NG', {
+    day: '2-digit', month: 'short', year: 'numeric'
+  }).format(new Date());
+
+  const teamList = document.querySelector('#manager-team-list');
+  teamList.replaceChildren();
+  members.forEach(member => {
+    const card = document.createElement('article');
+    card.className = 'manager-team-card';
+    const avatar = document.createElement('span');
+    avatar.className = 'manager-team-avatar';
+    avatar.textContent = initials(member.name);
+
+    const details = document.createElement('div');
+    details.className = 'manager-team-details';
+    const name = document.createElement('strong');
+    name.textContent = member.name;
+    const department = document.createElement('small');
+    department.textContent = member.department;
+    const summary = document.createElement('span');
+    summary.className = 'manager-team-summary';
+    summary.textContent = `${member.completed} completed · ${member.inProgress} in progress · ${member.units.toLocaleString()} units`;
+    details.append(name, department, summary);
+
+    const percentage = member.total ? Math.round(member.completed / member.total * 100) : 0;
+    const ring = document.createElement('span');
+    ring.className = 'manager-completion-ring';
+    ring.style.setProperty('--completion', `${percentage}%`);
+    ring.setAttribute('role', 'img');
+    ring.setAttribute('aria-label', `${percentage}% of this member's work logs are marked completed`);
+    const ringValue = document.createElement('span');
+    ringValue.textContent = `${percentage}%`;
+    ring.append(ringValue);
+    card.append(avatar, details, ring);
+    teamList.append(card);
+  });
+  document.querySelector('#manager-team-empty').classList.toggle('hidden', members.length > 0);
+
+  const activityList = document.querySelector('#manager-activity-list');
+  activityList.replaceChildren();
+  [...records].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 6).forEach(record => {
+    const item = document.createElement('article');
+    item.className = 'manager-activity-item';
+    const statusIcon = document.createElement('span');
+    statusIcon.className = `manager-activity-icon ${record.status === 'Completed' ? 'is-completed' : 'is-progress'}`;
+    statusIcon.textContent = record.status === 'Completed' ? '✓' : '◷';
+
+    const details = document.createElement('div');
+    details.className = 'manager-activity-details';
+    const description = document.createElement('strong');
+    description.textContent = record.description;
+    const staff = document.createElement('small');
+    staff.textContent = `${record.staff} · ${record.category} · ${Number(record.quantity || 0).toLocaleString()} units`;
+    details.append(description, staff);
+
+    const date = document.createElement('time');
+    date.className = 'manager-activity-date';
+    date.dateTime = record.createdAt || record.date;
+    date.textContent = formatDate(record.date);
+    item.append(statusIcon, details, date);
+    activityList.append(item);
+  });
+  document.querySelector('#manager-activity-empty').classList.toggle('hidden', records.length > 0);
+}
+
 function renderRecords() {
   const query = searchInput.value.trim().toLowerCase();
   const chosenDate = dateFilter.value;
@@ -245,6 +344,7 @@ function renderRecords() {
   document.querySelector('#empty-state').classList.toggle('hidden', records.length > 0);
   document.querySelector('#no-results').classList.toggle('hidden', records.length === 0 || visibleRecords.length > 0);
   renderWorkRecordTotals(visibleRecords);
+  renderManagerDashboard();
 }
 
 async function showSignedInWorkspace(session) {
@@ -267,6 +367,7 @@ async function showSignedInWorkspace(session) {
     appShell.classList.remove('hidden');
     const isManager = profile.role?.toLowerCase() === 'manager';
     appShell.classList.toggle('manager-mode', isManager);
+    document.querySelector('#manager-dashboard').classList.toggle('hidden', !isManager);
     document.querySelector('#staff-metrics').classList.toggle('hidden', isManager);
     managerWeeklyPanel.classList.toggle('hidden', !isManager);
     managerWeeklyLogs = [];

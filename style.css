@@ -32,4 +32,44 @@
 @media(max-width:1100px){.sidebar{width:190px;padding-left:16px;padding-right:16px}.main-content{margin-left:190px;padding:0 30px 24px}.metrics{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.field-wide{grid-column:span 2}}
 @media(max-width:700px){.sidebar{position:static;width:auto;height:58px;flex-direction:row;align-items:center;padding:0 17px;border-right:0;border-bottom:1px solid var(--line)}.brand-mark{width:30px;height:30px;font-size:20px}.brand-name{font-size:14px}.nav-label,.nav-item,.sidebar-note,.sidebar-bottom{display:none}.main-content{margin:0;padding:0 16px 20px}.topbar{height:48px}.today-label{font-size:8px}.breadcrumb{font-size:8px}.page-heading{padding:27px 0 20px;align-items:flex-start}.page-heading h1{font-size:31px}.intro{max-width:260px;line-height:1.5}.date-stamp{display:none}.metrics{gap:8px;margin-bottom:14px}.metric-card{min-height:95px;padding:12px}.metric-top{font-size:7px}.metric-card>strong{font-size:24px}.metric-card>small{font-size:8px}.entry-panel{padding:18px 15px 15px;margin-bottom:14px}.panel-heading{align-items:flex-end}.panel h2{font-size:18px}.required-hint{font-size:7px}.form-grid{gap:12px 9px;margin-top:16px}.field>span{font-size:7px}.field input,.field select{font-size:10px;padding-left:8px}.field-wide{grid-column:span 2}.field textarea{font-size:10px}.form-footer{align-items:flex-start;gap:10px}.privacy-note{max-width:150px;font-size:8px;line-height:1.5}.primary-button{gap:9px;padding:0 10px;font-size:9px}.records-panel{padding:18px 13px 0}.records-heading h2{font-size:19px}.filters{flex-wrap:wrap}.search-box{max-width:none;flex-basis:100%}.filter-select{flex:1}.filter-select input,.filter-select select{width:100%}.table-wrap{margin:0 -4px}table{min-width:730px}.table-footer{font-size:7px}.table-footer span:last-child{display:none}.page-footer{font-size:6px}}
 
+.manager-dashboard{margin:0 0 22px}
+.manager-dashboard-heading{display:flex;justify-content:space-between;align-items:flex-end;margin:0 0 14px}
+.manager-dashboard-heading h2{margin:4px 0 3px;font:600 24px/1.2 var(--serif)}
+.manager-dashboard-heading p,.manager-panel-heading p{margin:0;color:#8e8e8e;font-size:11px}
+.manager-dashboard-date{color:#a4a4a4;font-size:10px}
+.manager-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.manager-stat-card{display:flex;align-items:center;gap:13px;min-height:86px;padding:14px 16px;border:1px solid #303030;border-radius:9px;background:#141414}
+.manager-stat-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:11px;background:#282828;color:#dedede;font-size:18px}
+.manager-stat-card small{display:block;color:#aaa;font-size:8px;letter-spacing:.11em}
+.manager-stat-card strong{display:block;margin-top:5px;color:#f1f1f1;font:600 24px/1 var(--sans)}
+.manager-dashboard-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.9fr);gap:14px}
+.manager-dashboard-panel{min-width:0;padding:17px;border:1px solid #303030;border-radius:9px;background:#141414}
+.manager-panel-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.manager-panel-heading h3{margin:0 0 3px;color:#f0f0f0;font:600 16px/1.25 var(--sans)}
+.manager-panel-heading p{font-size:10px}
+.manager-count-pill{display:grid;place-items:center;min-width:28px;height:26px;padding:0 8px;border-radius:14px;background:#292929;color:#dedede;font-size:10px}
+.manager-activity-mark{color:#bdbdbd;font-size:24px;line-height:1}
+.manager-team-list{display:grid;gap:9px}
+.manager-team-card{display:grid;grid-template-columns:40px minmax(0,1fr) 54px;align-items:center;gap:12px;padding:12px;border:1px solid #2c2c2c;border-radius:8px;background:#101010}
+.manager-team-avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#333;color:#f1f1f1;font:600 12px var(--sans)}
+.manager-team-details{display:grid;gap:3px;min-width:0}
+.manager-team-details>strong{overflow:hidden;color:#f1f1f1;font-size:13px;text-overflow:ellipsis;white-space:nowrap}
+.manager-team-details>small{overflow:hidden;color:#aaa;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.manager-team-summary{margin-top:2px;color:#bdbdbd;font-size:9px;line-height:1.4}
+.manager-completion-ring{position:relative;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:conic-gradient(#d5d5d5 var(--completion,0%),#3a3a3a 0)}
+.manager-completion-ring:before{position:absolute;inset:5px;border-radius:50%;background:#141414;content:""}
+.manager-completion-ring>span{position:relative;color:#f1f1f1;font-size:10px;font-weight:700}
+.manager-dashboard-empty{padding:20px 8px;text-align:center;color:#aaa;font-size:11px}
+.manager-activity-list{display:grid}
+.manager-activity-item{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:start;gap:10px;padding:12px 0;border-bottom:1px solid #292929}
+.manager-activity-item:first-child{padding-top:4px}
+.manager-activity-item:last-child{border-bottom:0;padding-bottom:2px}
+.manager-activity-icon{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#303030;color:#eee;font-size:12px}
+.manager-activity-details{display:grid;gap:4px;min-width:0}
+.manager-activity-details strong{overflow:hidden;color:#f1f1f1;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.manager-activity-details small{overflow:hidden;color:#a8a8a8;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
+.manager-activity-date{color:#aaa;font-size:9px;white-space:nowrap}
+@media(max-width:1100px){.manager-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.manager-dashboard-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.manager-dashboard{margin-bottom:15px}.manager-dashboard-heading h2{font-size:21px}.manager-stats{gap:8px;margin-bottom:10px}.manager-stat-card{min-height:74px;gap:9px;padding:10px}.manager-stat-icon{flex-basis:32px;width:32px;height:32px;font-size:15px}.manager-stat-card small{font-size:7px}.manager-stat-card strong{font-size:20px}.manager-dashboard-grid{gap:10px}.manager-dashboard-panel{padding:13px}.manager-team-card{grid-template-columns:34px minmax(0,1fr) 46px;gap:8px;padding:10px}.manager-team-avatar{width:34px;height:34px;font-size:10px}.manager-team-summary{font-size:8px}.manager-completion-ring{width:44px;height:44px}.manager-activity-item{grid-template-columns:26px minmax(0,1fr);gap:8px}.manager-activity-date{grid-column:2}}
+
 .complete-work-button{margin-left:7px;padding:4px 8px;border:1px solid #526e58;border-radius:3px;background:#385746;color:#fff;font:700 8px/1.3 var(--sans);cursor:pointer;vertical-align:middle}.complete-work-button:hover{background:#2e483a}.complete-work-button:disabled{opacity:.55;cursor:wait}
