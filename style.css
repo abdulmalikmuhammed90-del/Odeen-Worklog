@@ -56,6 +56,9 @@
 .manager-team-details>strong{overflow:hidden;color:#f1f1f1;font-size:13px;text-overflow:ellipsis;white-space:nowrap}
 .manager-team-details>small{overflow:hidden;color:#aaa;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
 .manager-team-summary{margin-top:2px;color:#bdbdbd;font-size:9px;line-height:1.4}
+.manager-team-trend{display:grid;grid-template-columns:auto minmax(60px,1fr);align-items:center;gap:8px;margin-top:4px}
+.manager-team-trend small{color:#858585;font-size:6px;letter-spacing:.09em;white-space:nowrap}
+.manager-team-trend svg{display:block;width:100%;height:20px;color:#c4c4c4;overflow:visible}
 .manager-completion-ring{position:relative;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:conic-gradient(#d5d5d5 var(--completion,0%),#3a3a3a 0)}
 .manager-completion-ring:before{position:absolute;inset:5px;border-radius:50%;background:#141414;content:""}
 .manager-completion-ring>span{position:relative;color:#f1f1f1;font-size:10px;font-weight:700}
@@ -69,6 +72,16 @@
 .manager-activity-details strong{overflow:hidden;color:#f1f1f1;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
 .manager-activity-details small{overflow:hidden;color:#a8a8a8;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
 .manager-activity-date{color:#aaa;font-size:9px;white-space:nowrap}
+.manager-volume-panel{margin-top:14px}
+.manager-volume-total{display:grid;justify-items:end;gap:3px}
+.manager-volume-total strong{color:#eee;font:600 18px/1 var(--sans)}
+.manager-volume-total small{color:#999;font-size:7px;letter-spacing:.11em}
+.manager-volume-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;padding:8px 7px 0}
+.manager-volume-day{display:grid;grid-template-rows:14px 82px 16px;justify-items:center;align-items:end;gap:4px;min-width:0}
+.manager-volume-value{color:#c3c3c3;font-size:9px;font-variant-numeric:tabular-nums}
+.manager-volume-track{display:flex;align-items:flex-end;justify-content:center;width:100%;height:82px;border-bottom:1px solid #393939;background:linear-gradient(180deg,transparent,#ffffff03)}
+.manager-volume-bar{display:block;width:min(38px,55%);height:var(--bar-height);min-height:3px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#d2d2d2,#686868);box-shadow:0 0 12px #aaa2;transition:height .2s ease}
+.manager-volume-day>small{color:#9d9d9d;font-size:8px}
 @media(max-width:1100px){.manager-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.manager-dashboard-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.manager-dashboard{margin-bottom:15px}.manager-dashboard-heading h2{font-size:21px}.manager-stats{gap:8px;margin-bottom:10px}.manager-stat-card{min-height:74px;gap:9px;padding:10px}.manager-stat-icon{flex-basis:32px;width:32px;height:32px;font-size:15px}.manager-stat-card small{font-size:7px}.manager-stat-card strong{font-size:20px}.manager-dashboard-grid{gap:10px}.manager-dashboard-panel{padding:13px}.manager-team-card{grid-template-columns:34px minmax(0,1fr) 46px;gap:8px;padding:10px}.manager-team-avatar{width:34px;height:34px;font-size:10px}.manager-team-summary{font-size:8px}.manager-completion-ring{width:44px;height:44px}.manager-activity-item{grid-template-columns:26px minmax(0,1fr);gap:8px}.manager-activity-date{grid-column:2}}
 

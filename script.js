@@ -197,6 +197,11 @@ function renderWorkRecordTotals(visibleRecords) {
 function renderManagerDashboard() {
   if (profile?.role?.toLowerCase() !== 'manager') return;
 
+  const activityDays = Array.from({ length: 7 }, (_, index) => {
+    const day = new Date();
+    day.setDate(day.getDate() - (6 - index));
+    return localDateString(day);
+  });
   const team = new Map();
   records.forEach(record => {
     const key = record.staffId || record.staff;
@@ -207,7 +212,8 @@ function renderManagerDashboard() {
         total: 0,
         completed: 0,
         inProgress: 0,
-        units: 0
+        units: 0,
+        weeklyCounts: Array(7).fill(0)
       });
     }
     const member = team.get(key);
@@ -215,6 +221,8 @@ function renderManagerDashboard() {
     if (record.status === 'Completed') member.completed += 1;
     else member.inProgress += 1;
     member.units += Number(record.quantity || 0);
+    const dayIndex = activityDays.indexOf(record.date);
+    if (dayIndex >= 0) member.weeklyCounts[dayIndex] += 1;
   });
 
   const members = [...team.values()].sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
@@ -249,7 +257,27 @@ function renderManagerDashboard() {
     const summary = document.createElement('span');
     summary.className = 'manager-team-summary';
     summary.textContent = `${member.completed} completed · ${member.inProgress} in progress · ${member.units.toLocaleString()} units`;
-    details.append(name, department, summary);
+    const trend = document.createElement('div');
+    trend.className = 'manager-team-trend';
+    const trendLabel = document.createElement('small');
+    trendLabel.textContent = 'LAST 7 DAYS';
+    const sparkline = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    sparkline.setAttribute('viewBox', '0 0 120 28');
+    sparkline.setAttribute('preserveAspectRatio', 'none');
+    sparkline.setAttribute('role', 'img');
+    sparkline.setAttribute('aria-label', 'Daily work log activity during the last seven days');
+    const peak = Math.max(1, ...member.weeklyCounts);
+    const points = member.weeklyCounts.map((count, index) => `${index * 19 + 3},${24 - (count / peak) * 18}`).join(' ');
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+    line.setAttribute('points', points);
+    line.setAttribute('fill', 'none');
+    line.setAttribute('stroke', 'currentColor');
+    line.setAttribute('stroke-width', '2');
+    line.setAttribute('stroke-linecap', 'round');
+    line.setAttribute('stroke-linejoin', 'round');
+    sparkline.append(line);
+    trend.append(trendLabel, sparkline);
+    details.append(name, department, summary, trend);
 
     const percentage = member.total ? Math.round(member.completed / member.total * 100) : 0;
     const ring = document.createElement('span');
@@ -290,6 +318,30 @@ function renderManagerDashboard() {
     activityList.append(item);
   });
   document.querySelector('#manager-activity-empty').classList.toggle('hidden', records.length > 0);
+
+  const dailyCounts = activityDays.map(day => records.filter(record => record.date === day).length);
+  const maxDailyCount = Math.max(1, ...dailyCounts);
+  document.querySelector('#manager-week-volume').textContent = dailyCounts.reduce((sum, count) => sum + count, 0).toLocaleString();
+  const volumeChart = document.querySelector('#manager-volume-chart');
+  volumeChart.replaceChildren();
+  activityDays.forEach((day, index) => {
+    const column = document.createElement('div');
+    column.className = 'manager-volume-day';
+    column.setAttribute('aria-label', `${new Intl.DateTimeFormat('en-NG', { weekday: 'long' }).format(new Date(`${day}T12:00:00`))}: ${dailyCounts[index]} work logs`);
+    const value = document.createElement('span');
+    value.className = 'manager-volume-value';
+    value.textContent = dailyCounts[index].toLocaleString();
+    const track = document.createElement('span');
+    track.className = 'manager-volume-track';
+    const bar = document.createElement('span');
+    bar.className = 'manager-volume-bar';
+    bar.style.setProperty('--bar-height', `${dailyCounts[index] ? Math.max(8, dailyCounts[index] / maxDailyCount * 100) : 3}%`);
+    track.append(bar);
+    const label = document.createElement('small');
+    label.textContent = new Intl.DateTimeFormat('en-NG', { weekday: 'short' }).format(new Date(`${day}T12:00:00`));
+    column.append(value, track, label);
+    volumeChart.append(column);
+  });
 }
 
 function renderRecords() {
