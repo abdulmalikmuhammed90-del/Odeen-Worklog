@@ -59,3 +59,83 @@ body{background:#050505}
 .app-shell .work-record-grand-total td{border-color:#454545;color:#d3e6d6}
 
 .app-shell .complete-work-button{border-color:#78947e;background:#294332;color:#eaf3ec}.app-shell .complete-work-button:hover{background:#385746}.app-shell .complete-work-button:disabled{opacity:.55}
+
+/* Manager workspace: warm, light canvas with a dark ODEEN sidebar. */
+.app-shell.manager-mode{
+  --ink:#262626;
+  --muted:#777;
+  --line:#e6e2de;
+  --paper:#efebe7;
+  --white:#fff;
+  --green:#385746;
+  --green-dark:#2e483a;
+  --gold:#7f7f7f;
+  background:#efebe7;
+  color:#252525;
+}
+.app-shell.manager-mode .main-content{background:#efebe7;color:#252525}
+.app-shell.manager-mode .topbar,.app-shell.manager-mode .form-footer,.app-shell.manager-mode .work-record-totals{border-color:#e1dcd7}
+.app-shell.manager-mode .breadcrumb,.app-shell.manager-mode .breadcrumb strong,.app-shell.manager-mode .today-label,
+.app-shell.manager-mode .intro,.app-shell.manager-mode .eyebrow,.app-shell.manager-mode .date-stamp span,.app-shell.manager-mode .date-stamp strong{color:#777}
+.app-shell.manager-mode h1,.app-shell.manager-mode h2,.app-shell.manager-mode h3,.app-shell.manager-mode strong,
+.app-shell.manager-mode .field>span,.app-shell.manager-mode .table-wrap th,.app-shell.manager-mode .table-wrap td,
+.app-shell.manager-mode .page-footer,.app-shell.manager-mode .required-hint{color:#292929}
+.app-shell.manager-mode .panel,.app-shell.manager-mode .metric-card,.app-shell.manager-mode .manager-dashboard-panel{background:#fff;border-color:#e7e3df;box-shadow:0 7px 22px #0000000b}
+.app-shell.manager-mode .metric-card>strong{color:#292929}
+.app-shell.manager-mode .metric-card>small,.app-shell.manager-mode .metric-top{color:#777}
+.app-shell.manager-mode .field input,.app-shell.manager-mode .field select,.app-shell.manager-mode .field textarea,
+.app-shell.manager-mode .filter-select input,.app-shell.manager-mode .filter-select select,.app-shell.manager-mode .search-box{
+  background:#fff;border-color:#dedad6;color:#292929;
+}
+.app-shell.manager-mode input[type="date"]{color-scheme:light}
+.app-shell.manager-mode .field input::placeholder,.app-shell.manager-mode .field textarea::placeholder,
+.app-shell.manager-mode .search-box input::placeholder{color:#8d8d8d}
+.app-shell.manager-mode .field input:focus,.app-shell.manager-mode .field select:focus,.app-shell.manager-mode .field textarea:focus,
+.app-shell.manager-mode .filter-select input:focus,.app-shell.manager-mode .filter-select select:focus,
+.app-shell.manager-mode .search-box:focus-within{border-color:#777;box-shadow:0 0 0 2px #7772}
+.app-shell.manager-mode .privacy-note,.app-shell.manager-mode .lock-icon,.app-shell.manager-mode .text-button{color:#777}
+.app-shell.manager-mode .text-button span{color:#555}
+.app-shell.manager-mode thead{background:#f4f2f0}
+.app-shell.manager-mode td{border-color:#ebe8e5;color:#555}
+.app-shell.manager-mode .staff-info strong,.app-shell.manager-mode .work-cell,.app-shell.manager-mode .qty-cell{color:#292929}
+.app-shell.manager-mode .staff-info small,.app-shell.manager-mode .category-label{color:#777}
+.app-shell.manager-mode .avatar{background:#e9e9e9;color:#444}
+.app-shell.manager-mode .badge.completed{background:#edf2ed;color:#49684f}
+.app-shell.manager-mode .badge.progress{background:#f1efeb;color:#756d5d}
+.app-shell.manager-mode .delete-button{color:#777}
+.app-shell.manager-mode .empty-state,.app-shell.manager-mode .empty-state p{color:#777}
+.app-shell.manager-mode .empty-state strong{color:#292929}
+.app-shell.manager-mode .empty-icon{color:#777}
+.app-shell.manager-mode .records-heading h2 span{background:#ece9e6;color:#666}
+.app-shell.manager-mode .table-footer{color:#777;border-color:#e6e2de}
+.app-shell.manager-mode .work-record-grand-total td{border-color:#d5d1cd;color:#3b5140}
+.app-shell.manager-mode .manager-dashboard-heading h2,.app-shell.manager-mode .manager-panel-heading h3{color:#292929}
+.app-shell.manager-mode .manager-dashboard-heading p,.app-shell.manager-mode .manager-panel-heading p{color:#777}
+.app-shell.manager-mode .manager-dashboard-date{color:#777}
+.app-shell.manager-mode .manager-stat-card{background:#fff;border-color:#ebe7e3}
+.app-shell.manager-mode .manager-stat-icon{background:#efeeec;color:#555}
+.app-shell.manager-mode .manager-stat-card small{color:#777}
+.app-shell.manager-mode .manager-stat-card strong{color:#292929}
+.app-shell.manager-mode .manager-count-pill{background:#efeeec;color:#555}
+.app-shell.manager-mode .manager-activity-mark{color:#777}
+.app-shell.manager-mode .manager-team-card{background:#fff;border-color:#eeeae6}
+.app-shell.manager-mode .manager-team-avatar{background:#ecebea;color:#444}
+.app-shell.manager-mode .manager-team-details>strong{color:#292929}
+.app-shell.manager-mode .manager-team-details>small,.app-shell.manager-mode .manager-team-summary{color:#777}
+.app-shell.manager-mode .manager-team-trend small{color:#858585}
+.app-shell.manager-mode .manager-team-trend svg{color:#888}
+.app-shell.manager-mode .manager-completion-ring{background:conic-gradient(#777 var(--completion,0%),#e7e5e2 0)}
+.app-shell.manager-mode .manager-completion-ring:before{background:#fff}
+.app-shell.manager-mode .manager-completion-ring>span{color:#444}
+.app-shell.manager-mode .manager-dashboard-empty{color:#777}
+.app-shell.manager-mode .manager-activity-item{border-color:#ebe8e5}
+.app-shell.manager-mode .manager-activity-icon{background:#efeeec;color:#555}
+.app-shell.manager-mode .manager-activity-details strong{color:#292929}
+.app-shell.manager-mode .manager-activity-details small,.app-shell.manager-mode .manager-activity-date{color:#777}
+.app-shell.manager-mode .manager-volume-total strong{color:#333}
+.app-shell.manager-mode .manager-volume-total small{color:#777}
+.app-shell.manager-mode .manager-volume-value{color:#555}
+.app-shell.manager-mode .manager-volume-track{border-color:#d9d5d1;background:linear-gradient(180deg,transparent,#00000005)}
+.app-shell.manager-mode .manager-volume-bar{background:linear-gradient(180deg,#a8a8a8,#666);box-shadow:0 0 10px #0001}
+.app-shell.manager-mode .manager-volume-day>small{color:#777}
+.app-shell.manager-mode .primary-button{color:#fff}
