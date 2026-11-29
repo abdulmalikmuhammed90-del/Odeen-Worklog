@@ -23,7 +23,7 @@ const managerClientName = document.querySelector('#manager-client-name');
 const managerOrderCount = document.querySelector('#manager-order-count');
 const managerWeeklyForm = document.querySelector('#manager-weekly-form');
 const managerWeekInput = document.querySelector('#manager-week');
-const pieceworkRates = { Trouser: 1300, Top: 2000, Cap: 500 };
+const pieceworkRates = { Trouser: 1500, Top: 2000, Cap: 500 };
 const nairaFormat = new Intl.NumberFormat('en-NG', {
   style: 'currency', currency: 'NGN', maximumFractionDigits: 0
 });
@@ -169,7 +169,12 @@ function renderWorkRecordTotals(visibleRecords) {
   const totalsByStaff = new Map();
   visibleRecords.forEach(record => {
     if (!totalsByStaff.has(record.staff)) totalsByStaff.set(record.staff, 0);
-    const rate = pieceworkRates[record.category];
+    const hasSonLabel = String(record.description || '').toLowerCase().includes('son');
+    const rate = hasSonLabel && record.category === 'Trouser'
+      ? 800
+      : hasSonLabel && record.category === 'Top'
+        ? 1300
+        : pieceworkRates[record.category];
     if (!rate) return;
     totalsByStaff.set(record.staff, totalsByStaff.get(record.staff) + rate * Number(record.quantity || 0));
   });
