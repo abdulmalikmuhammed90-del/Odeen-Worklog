@@ -24,6 +24,7 @@ const managerOrderCount = document.querySelector('#manager-order-count');
 const managerWeeklyForm = document.querySelector('#manager-weekly-form');
 const managerWeekInput = document.querySelector('#manager-week');
 const pieceworkRates = { Trouser: 1500, Top: 2000, Cap: 500 };
+const staffPieceworkRates = { MALNAZ: { Top: 3500 } };
 const nairaFormat = new Intl.NumberFormat('en-NG', {
   style: 'currency', currency: 'NGN', maximumFractionDigits: 0
 });
@@ -45,6 +46,17 @@ function formatDate(value) {
   return new Date(`${value}T12:00:00`).toLocaleDateString('en-NG', {
     day: '2-digit', month: 'short', year: 'numeric'
   });
+}
+
+function getPieceworkRate(record) {
+  const staffName = String(record.staff || '').trim().toUpperCase();
+  const staffRates = staffPieceworkRates[staffName];
+  if (staffRates?.[record.category]) return staffRates[record.category];
+
+  const hasSonLabel = String(record.description || '').toLowerCase().includes('son');
+  if (hasSonLabel && record.category === 'Trouser') return 800;
+  if (hasSonLabel && record.category === 'Top') return 1300;
+  return pieceworkRates[record.category];
 }
 
 function addCell(row, className, value) {
@@ -169,12 +181,7 @@ function renderWorkRecordTotals(visibleRecords) {
   const totalsByStaff = new Map();
   visibleRecords.forEach(record => {
     if (!totalsByStaff.has(record.staff)) totalsByStaff.set(record.staff, 0);
-    const hasSonLabel = String(record.description || '').toLowerCase().includes('son');
-    const rate = hasSonLabel && record.category === 'Trouser'
-      ? 800
-      : hasSonLabel && record.category === 'Top'
-        ? 1300
-        : pieceworkRates[record.category];
+    const rate = getPieceworkRate(record);
     if (!rate) return;
     totalsByStaff.set(record.staff, totalsByStaff.get(record.staff) + rate * Number(record.quantity || 0));
   });
