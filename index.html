@@ -106,11 +106,13 @@
       </section>
 
       <section class="panel records-panel" aria-labelledby="records-title">
-        <div class="records-heading"><div><div class="eyebrow">THE PAPER TRAIL</div><h2 id="records-title">Work records <span id="visible-count">0</span></h2></div><button id="clear-filters" class="text-button" type="button">Clear filters <span>↗</span></button></div>
+        <div class="records-heading"><div><div class="eyebrow">THE PAPER TRAIL</div><h2 id="records-title">Work history <span id="visible-count">0</span></h2><p>All saved dates are shown by default. Select a week to review its totals.</p></div><button id="clear-filters" class="text-button" type="button">Clear filters <span>↗</span></button></div>
         <div class="filters">
           <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Search staff or work…" aria-label="Search staff or work"></label>
+          <label class="filter-select"><span>Week</span><input id="filter-week" type="date" aria-label="Filter by week containing this date"></label>
           <label class="filter-select"><span class="sr-only">Filter by date</span><input id="filter-date" type="date" aria-label="Filter by date"></label>
           <label class="filter-select"><span class="sr-only">Filter by status</span><select id="filter-status" aria-label="Filter by status"><option value="">All statuses</option><option>Completed</option><option>In Progress</option></select></label>
+          <button id="export-work-history" class="text-button hidden" type="button">Export all work history (CSV)</button>
         </div>
         <div class="table-wrap"><table><thead><tr><th>STAFF MEMBER</th><th>DATE</th><th>CATEGORY</th><th>WORK COMPLETED</th><th>QTY</th><th>STATUS</th><th aria-label="Delete record"></th></tr></thead><tbody id="records-body"></tbody></table>
           <div id="empty-state" class="empty-state"><span class="empty-icon">✳</span><strong>No work records yet</strong><p>Saved entries will appear here. Add the first one above to get started.</p></div>

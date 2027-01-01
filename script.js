@@ -18,6 +18,8 @@ const recordsBody = document.querySelector('#records-body');
 const searchInput = document.querySelector('#search');
 const dateFilter = document.querySelector('#filter-date');
 const statusFilter = document.querySelector('#filter-status');
+const weekFilter = document.querySelector('#filter-week');
+const exportHistoryButton = document.querySelector('#export-work-history');
 const managerWeeklyPanel = document.querySelector('#manager-weekly-panel');
 const managerClientName = document.querySelector('#manager-client-name');
 const managerOrderCount = document.querySelector('#manager-order-count');
@@ -142,12 +144,22 @@ async function getProfile(userId) {
 }
 
 async function loadRecords() {
-  const { data, error } = await db.from('work_records')
-    .select('id, staff_id, staff_name, work_date, department, category, description, quantity, status, notes, created_at')
-    .order('work_date', { ascending: false })
-    .order('created_at', { ascending: false });
-  if (error) throw error;
-  records = data.map(record => ({
+  const allRecords = [];
+  const pageSize = 500;
+  while (true) {
+    const start = allRecords.length;
+    const { data, error } = await db.from('work_records')
+      .select('id, staff_id, staff_name, work_date, department, category, description, quantity, status, notes, created_at')
+      .order('work_date', { ascending: false })
+      .order('created_at', { ascending: false })
+      .order('id', { ascending: false })
+      .range(start, start + pageSize - 1);
+    if (error) throw error;
+    if (!data.length) break;
+    allRecords.push(...data);
+    if (data.length < pageSize) break;
+  }
+  records = allRecords.map(record => ({
     id: record.id,
     staffId: record.staff_id,
     staff: record.staff_name,
@@ -161,6 +173,25 @@ async function loadRecords() {
     createdAt: record.created_at
   }));
   renderRecords();
+}
+
+function exportWorkHistory() {
+  if (profile?.role?.toLowerCase() !== 'manager') return;
+  if (!records.length) return showToast('There are no work records to export.', true);
+  const rows = [
+    ['Work date', 'Staff name', 'Department', 'Category', 'Description', 'Quantity', 'Status', 'Notes', 'Created at', 'Record ID'],
+    ...records.map(record => [record.date, record.staff, record.department, record.category,
+      record.description, record.quantity, record.status, record.notes, record.createdAt, record.id])
+  ];
+  const csv = rows.map(row => row.map(value => `"${String(value ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `odeen-work-history-${localDateString()}.csv`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 async function loadManagerWeeklyLogs() {
@@ -360,9 +391,12 @@ function renderRecords() {
   const query = searchInput.value.trim().toLowerCase();
   const chosenDate = dateFilter.value;
   const chosenStatus = statusFilter.value;
+  const chosenWeek = weekFilter.value ? weekStart(weekFilter.value) : '';
   const visibleRecords = records.filter(record => {
     const searchable = `${record.staff} ${record.department} ${record.category} ${record.description} ${record.notes}`.toLowerCase();
-    return (!query || searchable.includes(query)) && (!chosenDate || record.date === chosenDate) && (!chosenStatus || record.status === chosenStatus);
+    return (!query || searchable.includes(query)) && (!chosenDate || record.date === chosenDate) &&
+      (!chosenStatus || record.status === chosenStatus) &&
+      (!chosenWeek || (record.date >= chosenWeek && record.date <= weekEnd(chosenWeek)));
   }).sort((a, b) => b.date.localeCompare(a.date) || new Date(b.createdAt) - new Date(a.createdAt));
 
   recordsBody.replaceChildren();
@@ -430,6 +464,7 @@ async function showSignedInWorkspace(session) {
     authView.classList.add('hidden');
     appShell.classList.remove('hidden');
     const isManager = profile.role?.toLowerCase() === 'manager';
+    exportHistoryButton.classList.toggle('hidden', !isManager);
     appShell.classList.toggle('manager-mode', isManager);
     document.querySelector('#manager-dashboard').classList.toggle('hidden', !isManager);
     document.querySelector('#staff-metrics').classList.toggle('hidden', isManager);
@@ -598,11 +633,13 @@ managerWeeklyForm.addEventListener('submit', async event => {
   }
 });
 
-[searchInput, dateFilter, statusFilter].forEach(control => control.addEventListener('input', renderRecords));
+[searchInput, dateFilter, statusFilter, weekFilter].forEach(control => control.addEventListener('input', renderRecords));
+exportHistoryButton.addEventListener('click', exportWorkHistory);
 document.querySelector('#clear-filters').addEventListener('click', () => {
   searchInput.value = '';
   dateFilter.value = '';
   statusFilter.value = '';
+  weekFilter.value = '';
   renderRecords();
 });
 
